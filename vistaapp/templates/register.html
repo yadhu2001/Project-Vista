@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vista Student Login</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+
+    body{
+      height:100vh;
+      display:grid;
+      place-items:center;
+      padding:12px;
+      background: radial-gradient(circle at top left, #00c6ff, #0072ff, #111827);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Background blobs */
+    .blob{
+      position:absolute;
+      width:320px;
+      height:320px;
+      background:rgba(255,255,255,0.12);
+      border-radius:50%;
+      filter:blur(90px);
+      animation:float 8s ease-in-out infinite;
+      pointer-events:none;
+      opacity:0.9;
+    }
+    .blob:nth-child(1){top:-140px;left:-140px;}
+    .blob:nth-child(2){bottom:-140px;right:-140px;animation-delay:2s;}
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(35px);}
+    }
+
+    /* MAIN CARD */
+    .main-card{
+      width:min(1180px,100%);
+      height:min(590px, calc(100vh - 24px));
+      border-radius:22px;
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.18);
+      box-shadow:0 16px 55px rgba(0,0,0,0.35);
+      display:grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      overflow:hidden;
+      position:relative;
+      z-index:10;
+
+      opacity:0;
+      transform: translateY(18px) scale(0.985);
+      animation: cardIn 700ms cubic-bezier(.2,.9,.2,1) forwards;
+    }
+
+    @keyframes cardIn{
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* LEFT */
+    .left{
+      padding:16px 22px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+    }
+
+    /* Logo (desktop/tablet) */
+    .corner-logo{
+      position:absolute;
+      top:14px;
+      left:14px;
+      width:150px;
+      height:60px;
+      border-radius:16px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 8px 12px;
+      box-shadow:0 14px 30px rgba(0,0,0,0.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      opacity:0;
+      transform: translateY(-8px) scale(0.96);
+      animation: logoIn 650ms ease forwards;
+      animation-delay: 150ms;
+    }
+
+    .corner-logo img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    @keyframes logoIn{
+      to { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    .title{
+      text-align:center;
+      color:#fff;
+      margin-bottom:4px;
+      padding-left:170px;
+      padding-right:10px;
+
+      opacity:0;
+      transform: translateY(10px);
+      animation: fadeDown 650ms ease forwards;
+      animation-delay: 180ms;
+    }
+    .title h2{font-size:22px;font-weight:600;line-height:1.1;}
+    .title p{font-size:12px;opacity:0.85;margin-top:4px;}
+
+    @keyframes fadeDown{
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    form{display:flex;flex-direction:column;gap:9px;}
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      opacity:0;
+      transform: translateY(10px);
+      animation: fieldIn 650ms ease forwards;
+    }
+    .field:nth-child(1){animation-delay:240ms;}
+    .field:nth-child(2){animation-delay:280ms;}
+    .field:nth-child(3){animation-delay:320ms;}
+    .field:nth-child(4){animation-delay:360ms;}
+    .field:nth-child(5){animation-delay:400ms;}
+    .field:nth-child(6){animation-delay:440ms;}
+
+    @keyframes fieldIn{
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    label{color:rgba(255,255,255,0.9);font-size:12px;}
+
+    input, select{
+      width:100%;
+      padding:9px 12px;
+      border-radius:12px;
+      border:none;
+      outline:none;
+      font-size:13px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.20);
+      transition:0.25s;
+    }
+
+    input::placeholder{ color: rgba(255,255,255,0.65); }
+
+    input:focus, select:focus{
+      border:1px solid rgba(255,255,255,0.6);
+      box-shadow:0 0 0 3px rgba(0,198,255,0.25);
+    }
+
+    select option{color:#000;}
+
+    .btn{
+      width:100%;
+      padding:10px;
+      border:none;
+      border-radius:14px;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      background:linear-gradient(90deg,#00c6ff,#0072ff);
+      color:#fff;
+      transition:0.35s ease;
+      box-shadow:0 8px 24px rgba(0,114,255,0.4);
+      margin-top:2px;
+
+      opacity:0;
+      transform: translateY(10px);
+      animation: btnIn 650ms ease forwards;
+      animation-delay: 520ms;
+    }
+
+    @keyframes btnIn{
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(0,114,255,0.55);
+    }
+
+    .errorlist{
+      list-style:none;
+      padding:6px 10px;
+      border-radius:10px;
+      background:rgba(255,0,0,0.18);
+      border:1px solid rgba(255,0,0,0.3);
+      color:#fff;
+      font-size:12px;
+    }
+
+    /* RIGHT IMAGE */
+    .right{
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-end;
+      padding: 0 18px 0 0;
+    }
+
+    .right::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(circle at 20% 20%, rgba(0,198,255,0.22), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(0,114,255,0.22), transparent 55%);
+      pointer-events:none;
+    }
+
+    .right img{
+      position:absolute;
+      right: 18px;
+      bottom: 0;
+      height: 92%;
+      max-height: 92%;
+      width: auto;
+      max-width: calc(100% - 18px);
+      object-fit: contain;
+      object-position: bottom right;
+      filter: drop-shadow(0 18px 35px rgba(0,0,0,0.35));
+      z-index:2;
+
+      opacity:0;
+      transform: translateX(18px);
+      animation: imgIn 850ms cubic-bezier(.2,.9,.2,1) forwards;
+      animation-delay: 260ms;
+    }
+
+    @keyframes imgIn{
+      to { opacity:1; transform: translateX(0); }
+    }
+
+    @media (max-width:768px){
+      body{ padding:10px; }
+
+      .main-card{
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: calc(100vh - 20px);
+      }
+
+      .right{ display:none !important; }
+
+      .left{
+        padding:16px 16px;
+        gap:10px;
+      }
+
+      .corner-logo{
+        position: static;
+        margin: 0 auto 8px auto;
+        width: 210px;
+        height: 64px;
+        padding: 8px 14px;
+        border-radius: 18px;
+      }
+
+      .title{
+        padding-left: 0;
+        padding-right: 0;
+        margin-bottom: 2px;
+      }
+
+      .title h2{ font-size:20px; }
+      .title p{ font-size:11px; }
+
+      form{ gap:8px; }
+      input, select{ padding:9px 11px; }
+      .btn{ padding:11px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="blob"></div>
+  <div class="blob"></div>
+
+  <div class="main-card">
+
+    <div class="left">
+
+      <div class="corner-logo">
+        <img src="{% static 'images/Lg.png' %}" alt="Vista Logo">
+      </div>
+
+      <div class="title">
+        <h2>Vista Student Login</h2>
+        <p>Welcome back! Please enter your details</p>
+      </div>
+
+      <!-- ✅ POST goes to Django (same tab) -->
+      <!-- ✅ Django will redirect to local PDF (same tab) -->
+      <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="id_name">Name</label>
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+
+        <div class="field">
+          <label for="id_primary_number">Primary Number</label>
+          {{ form.primary_number }}
+          {{ form.primary_number.errors }}
+        </div>
+
+        <div class="field">
+          <label for="id_secondary_number">Secondary Number</label>
+          {{ form.secondary_number }}
+          {{ form.secondary_number.errors }}
+        </div>
+
+        <div class="field">
+          <label for="id_district">District</label>
+          {{ form.district }}
+          {{ form.district.errors }}
+        </div>
+
+        <div class="field">
+          <label for="id_school">School</label>
+          {{ form.school }}
+          {{ form.school.errors }}
+        </div>
+
+        <div class="field">
+          <label for="id_school_code">School Code (Optional)</label>
+          {{ form.school_code }}
+          {{ form.school_code.errors }}
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+
+    <div class="right">
+      <img src="{% static 'images/mamitha.webp' %}" alt="Right Image">
+    </div>
+
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    $("#id_district").change(function () {
+      $.ajax({
+        url: "/ajax/load-schools/",
+        data: { 'district': $(this).val() },
+        success: function (data) {
+          $("#id_school").html("");
+          $("#id_school").append(`<option value="">Select School</option>`);
+          data.forEach(function(school){
+            $("#id_school").append(`<option value="${school.id}">${school.name}</option>`);
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

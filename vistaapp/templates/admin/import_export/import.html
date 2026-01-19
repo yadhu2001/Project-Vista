@@ -1,0 +1,15 @@
+{% extends "admin/import_export/import.html" %}
+
+{% block content %}
+  {% if template_download_url %}
+    <div style="margin-bottom:15px;">
+      <a href="{{ template_download_url }}"
+         class="button"
+         style="background:#0c4b5a;color:#fff;padding:8px 12px;text-decoration:none;">
+        Download Sample Template
+      </a>
+    </div>
+  {% endif %}
+
+  {{ block.super }}
+{% endblock %}
